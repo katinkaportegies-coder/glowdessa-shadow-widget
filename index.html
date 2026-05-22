@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+
+<style>
+  body {
+    margin: 40px;
+    font-family: "Georgia","Times New Roman","New York",serif;
+    background: #fff;
+    color: #2F3437;
+  }
+
+  .widget-wrap{
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .tab {
+    font-family: inherit;
+    font-size: 13px;
+    color: #5A5A57;
+    border: 1px solid #E9E9E7;
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+
+  .tab:hover {
+    background: #F7F7F5;
+  }
+
+  .tab.active {
+    background: #F7F7F5;
+    color: #2F3437;
+    border-color: #D8D8D5;
+  }
+
+  .widget {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid #E9E9E7;
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+    color: #5A5A57;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    color: #2F3437;
+
+    border: 1px solid #E9E9E7;
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 14px;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition: 0.15s ease;
+  }
+
+  .btn:hover {
+    background: #F7F7F5;
+  }
+
+  .question {
+    font-size: 16px;
+    font-weight: 400;
+    color: #2F3437;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  @media (max-width: 520px) {
+
+    body {
+      margin: 20px;
+    }
+
+    .widget {
+      align-items: flex-start;
+    }
+
+    .question {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="widget-wrap">
+
+  <div class="tabs">
+    <button class="tab" data-category="future">Future Self</button>
+    <button class="tab" data-category="healing">Healing</button>
+    <button class="tab" data-category="confidence">Confidence</button>
+    <button class="tab" data-category="innerchild">Inner Child</button>
+    <button class="tab" data-category="goals">Goals</button>
+    <button class="tab active" data-category="relationships">Relationships</button>
+    <button class="tab" data-category="identity">Identity</button>
+  </div>
+
+  <div class="widget">
+
+    <div class="icon">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 3h5v5"></path>
+        <path d="M4 20l7-7"></path>
+        <path d="M21 3l-7 7"></path>
+        <path d="M16 21h5v-5"></path>
+        <path d="M4 4l5 5"></path>
+        <path d="M14 14l7 7"></path>
+      </svg>
+    </div>
+
+    <button class="btn" id="nextBtn">Next Question</button>
+
+    <div class="question" id="question"></div>
+
+  </div>
+
+</div>
+
+<script>
+
+const questions = {
+  "future": [
+    "Who is she, and what would it take to become her?",
+    "What does the person I truly want to become look like?",
+    "What am I waiting for before I start becoming her?",
+    "What would change if I stopped playing small?",
+    "What habit does my future self have that I’m afraid to build?",
+    "What part of my current life would my future self be disappointed in?",
+    "What am I holding onto that she has already let go of?",
+    "If I could see my life five years from now, would I feel proud?",
+    "What does she do differently in the mornings?",
+    "What belief has my future self let go of?",
+    "What is she no longer afraid of?",
+    "Where am I settling and pretending I’m okay with it?",
+    "What kind of success genuinely excites me, instead of what I think I should want?",
+    "What would I do differently if I knew I couldn’t fail?",
+    "What part of my future am I afraid to hope for?",
+    "What does my dream life feel like, not just look like?",
+    "What am I doing today that’s getting in her way?",
+    "What would my future self tell me to stop wasting time on?",
+    "What do I need to forgive myself for so I can move forward?",
+    "What would change if I truly believed I was capable?",
+    "What does she know about herself that I still haven’t figured out?",
+    "What kind of woman do I want to become?",
+    "What does a really good day in my dream life look like?",
+    "What habits am I practicing that are shaping the wrong version of me?",
+    "What would I do if nobody else’s opinion mattered?",
+    "What does my future self refuse to tolerate anymore?",
+    "What’s one thing I keep putting off that actually matters to me?",
+    "What part of my identity do I need to leave behind to grow?",
+    "What does financial security mean to me personally?",
+    "What does freedom truly feel like to me?",
+    "What do I need to believe about myself to get there?",
+    "What am I afraid will happen if I actually succeed?",
+    "What feels most uncomfortable about becoming her?",
+    "Who would I need to stop being to become the person I want to be?",
+    "What does loving myself look like five years from now?",
+    "What would I regret most if nothing changed?",
+    "What am I chasing that doesn’t truly belong to me?",
+    "What does rest look like in the life I want?",
+    "What parts of my current life do I want to take with me into my future?",
+    "What does she focus on during difficult days?",
+    "What would I do with my time if I stopped obsessing over productivity?",
+    "What am I afraid I’ll never have?",
+    "How does she handle loneliness?",
+    "What would feeling at home in myself look like?",
+    "What would I try if I stopped waiting to feel ready first?",
+    "Where am I rushing a process that needs more time?",
+    "What would I stop explaining if I trusted myself more?",
+    "What small choice today matters more than I realize?",
+    "What am I building when nobody is watching?",
+    "What do I want my future self to remember about who I am right now?",
+    "What do I truly need to give up to become her?"
+  ],
+  "healing": [
+    "What are you carrying that was never yours to carry?",
+    "What emotion do I avoid the most?",
+    "What feeling am I holding onto that has nothing to do with today?",
+    "When do I feel hardest to love?",
+    "What am I still grieving that I’ve never fully admitted out loud?",
+    "What do I do when I’m hurting but don’t want anyone to notice?",
+    "What part of me is still waiting for an apology that never came?",
+    "What do I hide because I’m afraid it makes me difficult?",
+    "When do I feel the loneliest, even around other people?",
+    "What do I do with anger I don’t feel allowed to express?",
+    "What pain from a past relationship am I still holding onto?",
+    "What does overwhelm feel like in my body?",
+    "What memory comes back most when I’m already struggling?",
+    "What do I tell myself to get through difficult moments?",
+    "What am I afraid will happen if I fully let myself feel my emotions?",
+    "Where do I still feel like I wasn’t enough?",
+    "What guilt am I still carrying that I haven’t dealt with?",
+    "What do I cry about when nobody else is around?",
+    "What do I do when I feel rejected?",
+    "What does sadness usually look like for me?",
+    "What emotion do I judge myself for the most?",
+    "What does it feel like to not be chosen?",
+    "What experience have I still not fully accepted?",
+    "What causes me to emotionally shut down?",
+    "Where in my life do I feel emotionally stuck?",
+    "What am I still angry about, even though I pretend I’m over it?",
+    "How does disappointment affect me?",
+    "What do I do with feelings I can’t explain?",
+    "When do I feel the most misunderstood?",
+    "What did I need as a child that I never received?",
+    "What do I feel in my chest when I think about this?",
+    "What feeling is hardest for me to sit with?",
+    "When was the last time I cried, and why?",
+    "What part of me feels broken but never gets talked about?",
+    "What am I afraid will happen if I open up?",
+    "What does numbness feel like for me?",
+    "What emotion am I most ashamed of?",
+    "When do I feel like too much?",
+    "What do I do when vulnerability catches me off guard?",
+    "What does healing actually look like in my daily life?",
+    "What am I pretending doesn’t hurt me?",
+    "What would I say if I wasn’t afraid of sounding dramatic?",
+    "What do I do when I’m struggling but someone still needs me?",
+    "What feeling am I trying to escape through food, scrolling, or distractions?",
+    "Why do I believe I don’t deserve to feel good?",
+    "What wound do I keep reopening without realizing it?",
+    "What does it feel like to truly need someone?",
+    "What does shame feel like for me?",
+    "What do I wish people understood about what I’ve been through?",
+    "What emotion did I once express freely that I now hold back?",
+    "Where in my life do I feel emotionally unsafe?",
+    "What kind of sadness is hardest for me to talk about?",
+    "What would change if I stopped running from this feeling?",
+    "What emotion do I fake instead of genuinely feeling?",
+    "What do I need more of to feel okay?",
+    "What experience made me question who I am?",
+    "What does “I’m fine” actually mean when I say it?",
+    "What does fear look like in my everyday life?",
+    "What tension am I carrying in my body right now?",
+    "What do I need to allow myself to feel before I can move on?",
+    "What would it mean to finally feel at peace with this?",
+    "What feeling am I waiting for before I allow myself to be happy?",
+    "What emotion am I terrified of feeling again?",
+    "What would I say to this pain if I could speak to it directly?",
+    "What am I not ready to forgive yet, and why?",
+    "When do I feel emotionally exhausted?",
+    "What do I do when I feel like too much for other people?",
+    "What parts of my emotions do I hide even from myself?",
+    "What would feeling truly safe look like for me?",
+    "What do I need to hear that I’ve never allowed myself to say?"
+  ],
+  "confidence": [
+    "What would you do if you truly believed in yourself?",
+    "What compliment do I struggle to accept?",
+    "What do I secretly feel like I’m not good enough for?",
+    "When do I feel the most like myself?",
+    "What do I downplay about myself to make other people comfortable?",
+    "Where in my life do I feel like a fraud?",
+    "What do I constantly seek validation for?",
+    "What parts of myself do I hide on purpose?",
+    "When do I feel like I deserve less than other people?",
+    "What do I apologize for even when I shouldn’t?",
+    "What do I wish I could fully own about myself without feeling arrogant?",
+    "When do I compare myself to other people the most?",
+    "What would I do differently if I genuinely believed in myself?",
+    "What story do I tell myself about why I’m not ready yet?",
+    "What part of my appearance do I struggle to accept?",
+    "What would I say if I wasn’t afraid of being judged?",
+    "What do I do when I feel invisible?",
+    "What am I proud of but rarely say out loud?",
+    "Where do I make myself smaller just to fit in?",
+    "What makes me feel like I’m not doing enough?",
+    "What do I pretend not to care about even though it matters deeply to me?",
+    "When do I feel the most powerful?",
+    "What does confidence feel like in my body?",
+    "What would I wear, say, or do if I stopped worrying about other people’s opinions?",
+    "What am I afraid people would think if they truly knew me?",
+    "What do I tell myself on days when I don’t feel good enough?",
+    "What part of myself have I never fully accepted?",
+    "What would change if I stopped waiting for approval before taking action?",
+    "What achievement have I never properly given myself credit for?",
+    "What does it feel like to walk into a room and feel completely enough?",
+    "What belief about myself is holding me back the most?",
+    "When do I feel the least confident, and what usually triggers it?",
+    "What am I constantly trying to prove, and to who?",
+    "What do I think I need to fix about myself before I can be loved?",
+    "When do I feel the most beautiful?",
+    "What do I tell myself that sounds like self-awareness but is actually self-criticism?",
+    "What version of myself am I most afraid to show people?",
+    "What does taking up space mean to me?",
+    "What would I stop doing if I stopped seeking approval?",
+    "What am I always trying to earn instead of simply allowing myself to have?",
+    "When do I feel genuinely proud of myself?",
+    "What do I believe about myself that other people would disagree with?",
+    "What does self-sabotage look like for me?",
+    "When have I talked myself out of something good because I felt unworthy?",
+    "What is something I’m genuinely good at but rarely acknowledge?",
+    "What part of myself do I wish people could see without me needing to explain it?",
+    "What belief about my worth do I need to let go of?",
+    "What would I stop tolerating if I valued myself more?",
+    "What do I think would happen if I allowed myself to truly be seen?",
+    "What does my inner critic sound like, and where did that voice come from?",
+    "Where do I expect more from myself than I would ever expect from someone else?",
+    "What would life look like if I believed I was already worthy right now?",
+    "What am I afraid to want because it feels too unrealistic for someone like me?",
+    "What do I defend about myself to others that I secretly don’t believe either?",
+    "When was the last time I did something brave before feeling ready?",
+    "What version of myself do I actually like?",
+    "What do I need to stop apologizing for?",
+    "What does being “enough” mean to me?",
+    "What would I go after if I truly believed I deserved it?",
+    "What do I pretend to feel confident about even though I still struggle with it?",
+    "What would it feel like to simply accept myself as I am right now?"
+  ],
+  "innerchild": [
+    "She’s still part of you. What does she need from you now?",
+    "What did my younger self need that she never received?",
+    "What beliefs about myself did I develop as a child that I still carry today?",
+    "What was I told I was “too much” of growing up?",
+    "What was I made to feel I wasn’t enough of?",
+    "When did I first start hiding parts of myself?",
+    "What did I love doing as a child that I slowly gave up?",
+    "When did I first feel like I had to earn love?",
+    "What was I most afraid of as a child?",
+    "What emotions did I need permission to feel but never got?",
+    "What did I stop wanting because I believed I would never get it?",
+    "What childhood memory still hurts when I think about it?",
+    "What did I need someone to say to me that nobody ever did?",
+    "What did I do as a child to feel safe?",
+    "What feelings weren’t accepted in my family growing up?",
+    "Who made me feel like a burden, and how did that affect me?",
+    "What did I witness growing up that shaped the way I love people now?",
+    "What version of myself feels the most like the real, original me?",
+    "What was I praised for most as a child, and how did that shape me?",
+    "When did I first learn that staying quiet was easier?",
+    "What part of me never got the chance to simply be a kid?",
+    "What did I need protection from that nobody protected me from?",
+    "What did I decide about myself at a young age that still affects me today?",
+    "What is something my younger self did that I still blame her for?",
+    "What unspoken rules existed in my home growing up, and how do they still affect me?",
+    "How did I feel when I was left out as a child?",
+    "What did I pretend was okay growing up even though it wasn’t?",
+    "When did I first feel like my emotions were inconvenient to other people?",
+    "What would I say to the seven-year-old version of myself?",
+    "What did I grow up believing love was supposed to feel like?",
+    "What did I need most when I was ten years old?",
+    "What was taken from me when I was young that I’m still trying to get back?",
+    "What part of my childhood do I still grieve as an adult?",
+    "Who did I wish would show up for me back then?",
+    "What did my younger self dream about before people told her to be realistic?",
+    "What do I still need to hear today that my younger self needed to hear first?",
+    "When was the first time I felt deeply embarrassed?",
+    "What part of myself did I shut down to survive childhood?",
+    "What would it mean to finally give my younger self what she needed?",
+    "What made me feel the most loved as a child?",
+    "What did I learn to do to avoid getting into trouble?",
+    "What did I believe about myself by the time I became a teenager?",
+    "What did I absorb from the adults around me growing up?",
+    "What part of myself did I lose while trying to grow up?",
+    "What excites my inner child that my adult self ignores?",
+    "What do I wish I could go back and change?",
+    "When did I stop trusting myself, and why?",
+    "What would it mean to let myself play freely again?",
+    "What is my inner child still waiting for that only I can give her now?",
+    "What wound does my inner child still carry that I’ve been ignoring?",
+    "What would it feel like to stop being ashamed of her?",
+    "What did she want more than anything but never say out loud?",
+    "What would I promise my younger self if I could speak to her right now?",
+    "When did she first realize the world didn’t feel safe anymore?",
+    "What kind of joy did she have that I’ve forgotten how to access?",
+    "When did she first feel like she had to handle everything alone?",
+    "What fear from childhood am I still living inside of today?",
+    "What part of who I am today is actually my younger self trying to protect me?",
+    "What would it mean to treat my younger self with kindness instead of judgment?",
+    "What does my inner child deserve that I still haven’t given myself?"
+  ],
+  "goals": [
+    "What does the life I truly want actually look like?",
+    "What do I genuinely want, separate from what I think I should want?",
+    "What goal have I never told anyone about?",
+    "What am I waiting for before I begin?",
+    "What would I do if nobody was judging my choices?",
+    "What’s one thing I know I need to do but keep avoiding?",
+    "What does success mean to me, and where did that definition come from?",
+    "What am I working toward that no longer excites me?",
+    "What would I pursue if money didn’t influence my decision?",
+    "What does a life I’m proud of look like day to day?",
+    "What am I afraid will happen if I actually go after what I want?",
+    "What am I quietly building that nobody really knows about yet?",
+    "What keeps me stuck when I say I want change?",
+    "What does my ideal routine honestly look like?",
+    "What would I need to believe about myself to finally start?",
+    "What dream or goal have I quietly given up on?",
+    "What makes life feel meaningful to me?",
+    "What do I tell myself when I feel behind in life?",
+    "What would I do differently with my time if I truly took this seriously?",
+    "What are my three biggest priorities, and does my life reflect them?",
+    "What am I chasing because of fear instead of desire?",
+    "What does it feel like when I know I’m moving in the right direction?",
+    "What do I avoid thinking about because it reminds me I’m not where I want to be?",
+    "What kind of impact do I want to have on the people around me?",
+    "What would I regret never trying?",
+    "What’s one thing I could do this week that would actually matter?",
+    "Where am I choosing comfort over growth?",
+    "What does the life I want require from me that I’m not giving yet?",
+    "What version of success would genuinely make me happy every day?",
+    "What excuse do I keep using that I need to be honest about?",
+    "What do I need to let go of to make space for the life I truly want?",
+    "What would I do if I had six months with no responsibilities?",
+    "What part of my current life feels most disconnected from who I’m becoming?",
+    "What am I doing just because it’s expected of me?",
+    "What future do I secretly want but feel scared to admit out loud?",
+    "What does discipline look like for me personally?",
+    "What goal am I pursuing that actually came from someone else?",
+    "What area of my life do I keep saying I’ll fix “later”?",
+    "What would change if I treated my goals as seriously as my obligations?",
+    "What do I need to start before I feel ready?",
+    "What does it mean to me to truly finish something?",
+    "What does a meaningful day look like for me?",
+    "What am I most afraid of getting wrong?",
+    "What’s the difference between giving up and choosing a new direction?",
+    "What would I do tomorrow if this was the only life I had?",
+    "What do I know I want but still feel too scared to commit to?",
+    "What’s standing between who I am now and who I want to become?",
+    "What dream have I convinced myself to let go of?",
+    "What would I prioritize if nothing in life was guaranteed?",
+    "What does “doing the work” actually feel like in my real life?",
+    "What do I want to be able to say about this year when it ends?"
+  ],
+  "relationships": [
+    "Who do I become around other people, and what does that say about me?",
+    "Who brings out the best version of me?",
+    "Who makes me feel like I need to make myself smaller?",
+    "What behavior do I keep accepting from people even though I know I shouldn’t?",
+    "What pattern keeps repeating in my relationships?",
+    "What is hardest for me to ask from the people I love?",
+    "When do I feel the most loved?",
+    "What kind of love am I used to that actually isn’t healthy for me?",
+    "Who do I give the most energy to, and what do I receive in return?",
+    "What does it mean to feel truly seen by someone?",
+    "When do I pull away from people who genuinely care about me?",
+    "How do I react when someone disappoints me?",
+    "Who do I become in relationships where I don’t feel emotionally safe?",
+    "What does it feel like when I’m not being chosen?",
+    "Who do I struggle to set boundaries with, and why?",
+    "What do I wish I could say to someone but still haven’t?",
+    "What resentment am I still holding onto, even if I say I’ve forgiven them?",
+    "What does loyalty mean to me, and do I give it to people who deserve it?",
+    "When do I feel the most disconnected in a relationship?",
+    "What do I need from friendships that I’ve never clearly asked for?",
+    "Which relationship has changed me the most?",
+    "Who do I turn to when life gets genuinely difficult?",
+    "What do I do when I feel left out?",
+    "What does jealousy feel like for me, and what is it trying to tell me?",
+    "When do I feel emotionally drained around other people?",
+    "What type of person do I keep choosing, and what does that reveal about me?",
+    "How do I react when someone I care about hurts me?",
+    "What am I afraid to need from other people?",
+    "What does trusting someone truly mean to me?",
+    "Who in my life truly knows the real me?",
+    "What relationship habit do I want to unlearn?",
+    "What does it feel like when someone genuinely shows up for me?",
+    "What makes me emotionally close myself off from people?",
+    "What relationship patterns did I learn from my family growing up?",
+    "When do I feel most comfortable being myself around others?",
+    "What kind of love do I believe I deserve, and why?",
+    "What do I stay silent about just to avoid conflict?",
+    "When do I feel the loneliest in a relationship?",
+    "What does it feel like when someone truly listens to me?",
+    "What do I do with resentment I don’t want to admit I feel?",
+    "What friendship have I struggled to let go of?",
+    "What do I wish I was better at in relationships?",
+    "What does a healthy relationship actually feel like compared to what I grew up around?",
+    "What does being a good friend mean to me?",
+    "What kind of love have I accepted that I should have walked away from?",
+    "Who do I feel safest being completely honest with?",
+    "What does it feel like to be deeply understood?",
+    "When do I feel like a burden to the people I love?",
+    "What do I do when I feel disconnected from someone I care about?",
+    "What relationship lesson did I have to learn the hard way?",
+    "What helps me feel safe enough to trust someone?",
+    "What is one question I wish I could ask someone in my life but can’t?",
+    "What relationship pattern am I trying to break?",
+    "What does loving someone without losing myself look like?",
+    "What does it feel like when I let someone in and they hurt me?",
+    "Who have I been settling for, and why?",
+    "What do I wish people understood about me that I’ve never properly explained?",
+    "What do I do when I feel like nobody truly understands me?",
+    "What does real love feel like compared to what I once settled for?",
+    "What does it mean to feel deeply connected to another person?",
+    "When have I abandoned myself just to keep someone else comfortable?"
+  ],
+  "identity": [
+    "Who am I when nobody is watching?",
+    "Who am I when nobody expects anything from me?",
+    "What do I truly believe, separate from what I was taught growing up?",
+    "What values do I say I have but don’t consistently live by?",
+    "What part of myself do I feel the most uncertain about?",
+    "What are my non-negotiable values?",
+    "Who am I outside of my responsibilities and roles?",
+    "What parts of my personality do I perform for other people?",
+    "What parts of me feel the most real and genuine?",
+    "What truths about myself do I keep to myself?",
+    "What do I do when I feel disconnected from who I am?",
+    "How has my identity changed over the past few years?",
+    "What belief about myself have I finally outgrown?",
+    "What matters deeply to me that the people around me may not understand?",
+    "What does integrity mean to me in everyday life?",
+    "What part of myself feels hardest to explain to others?",
+    "What am I most afraid to admit about who I really am?",
+    "What do I do when my actions don’t match my values?",
+    "When do I feel most connected to my true self?",
+    "What parts of my identity were shaped by pain?",
+    "What version of myself do I want to understand better?",
+    "What do I know for certain about who I am?",
+    "What does it feel like when I’m not being honest with myself?",
+    "What do I care about that I’ve stayed quiet about?",
+    "What do I stand for when things become difficult?",
+    "What beliefs have I outgrown but still unconsciously live by?",
+    "What does feeling at home within myself look like?",
+    "What part of my identity feels more like protection than authenticity?",
+    "What does being authentic mean to me personally?",
+    "What habits or choices no longer align with who I am?",
+    "What version of myself appears when I’m afraid?",
+    "What would I fight for, even if I had to stand alone?",
+    "What important lesson about myself did I learn the hard way?",
+    "What part of my personality am I still learning to accept?",
+    "What role or label do I rely on so heavily that I’d feel lost without it?",
+    "What does trusting my instincts look like in practice?",
+    "What parts of myself do I sacrifice just to feel accepted?",
+    "What would it mean to truly know myself?",
+    "What am I still discovering about who I am?",
+    "What does living in alignment feel like for me?",
+    "How do I want people to remember the way I made them feel?",
+    "What belief about myself keeps returning no matter how hard I try to ignore it?",
+    "What does it mean to become someone I genuinely respect?",
+    "What parts of myself have I hidden for so long that I almost forgot about them?",
+    "If I stopped trying to impress people, what parts of me would remain?",
+    "What does my intuition usually tell me that I choose to ignore?",
+    "What does being truly honest with myself look like in everyday life?",
+    "What version of myself do I want to continue growing into?",
+    "When do I feel the most aligned with who I really am?",
+    "What would I change about the way I show up if I wasn’t afraid of other people’s reactions?",
+    "What truth about myself have I still not fully claimed?"
+  ]
+};
+
+let currentCategory = "relationships";
+let bag = [...questions[currentCategory]];
+
+function nextQuestion() {
+
+  if (!bag.length) {
+    bag = [...questions[currentCategory]];
+  }
+
+  const i = Math.floor(Math.random() * bag.length);
+
+  document.getElementById("question").textContent =
+    bag.splice(i, 1)[0];
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+
+  tab.addEventListener("click", () => {
+
+    document.querySelectorAll(".tab").forEach(t => {
+      t.classList.remove("active");
+    });
+
+    tab.classList.add("active");
+
+    currentCategory = tab.dataset.category;
+
+    bag = [...questions[currentCategory]];
+
+    nextQuestion();
+  });
+
+});
+
+document.getElementById("nextBtn")
+  .addEventListener("click", nextQuestion);
+
+nextQuestion();
+
+</script>
+
+</body>
+</html>
